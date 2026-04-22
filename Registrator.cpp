@@ -8,14 +8,20 @@ cv::Point2d Registrator::estimateShift(const cv::Mat& before,
     CV_Assert(after.type() == CV_32F);
 
     // 用相位相关法估计平移偏移，支持亚像素精度
-    double response = 0.0;// response（峰值相关强度）
+    double response = 0.0;
+    /*
+    response（最大峰值相关强度，0到1之间）：
+    response 越接近 1：两幅图像之间平移相关性极强，配准结果可靠。
+    手动置0定义了“最差状态”。如果函数执行异常，response 保持为 0，程序会稳妥地触发警告，而不是带着错误的数据继续跑下去。
+    传 noArray() 表示目前暂不使用 Hanning 窗，直接对全图进行计算。
+    */
     cv::Point2d shift = cv::phaseCorrelate(before, after, cv::noArray(), &response);
     if (response < 0.1) {
         std::cout << "[警告] 配准强度过低 (" << response << ")，结果可能不可靠！" << std::endl;
     }
-    std::cout << "[Registrator] 偏移量: dx="
-        << shift.x << "  dy=" << shift.y << " px" << std::endl;
-
+    std::cout << "[Registrator] 偏移量: dx=" << shift.x
+        << " dy=" << shift.y
+        << " response=" << response << std::endl;
     return shift;
 }
 /*estimateShift 内部计算并返回一个 cv::Point2d 对象。
