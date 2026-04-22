@@ -59,8 +59,17 @@ cv::Mat DataLoader::loadPhaseCSV(const std::string& filepath, int skip_rows)
     cv::Mat mat(n_rows, n_cols, CV_32F);//创建 OpenCV 矩阵（单通道 32 位浮点型）
 
     for (int i = 0; i < n_rows; ++i) {
+        // 关键校验：检查当前行的列数是否与第一行一致
+        if (rows[i].size() != static_cast<size_t>(n_cols)) {
+            std::cerr << "[DataLoader] 严重错误: 第 " << i << " 行数据长度不匹配 (期望 "
+                << n_cols << "，实际 " << rows[i].size() << ")。" << std::endl;
+            std::cerr << "[DataLoader] 文件可能损坏，加载中止。" << std::endl;
+            return cv::Mat(); // 熔断机制：返回空矩阵，由 main 函数拦截报错
+        }
+
+        // 校验通过，执行拷贝
         for (int j = 0; j < n_cols; ++j) {
-            mat.at<float>(i, j) = rows[i][j];//将二维 vector 中浮点数赋值给 mat 中相同位置的元素。               
+            mat.at<float>(i, j) = rows[i][j];
         }
     }
     /*
