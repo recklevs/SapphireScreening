@@ -24,7 +24,7 @@ cv::Mat PhaseDiff::compute(const cv::Mat& phi_before,
 
     // Step 4：打印统计信息，方便调试
     double min_val, max_val;
-    cv::minMaxLoc(delta_H, &min_val, &max_val);
+    cv::minMaxLoc(delta_H, &min_val, &max_val);//cv::minMaxLoc 用于查找矩阵中全局最小值和最大值及其位置
     std::cout << "[PhaseDiff] ΔH 范围: "
         << min_val << " ~ " << max_val << " nm" << std::endl;
 

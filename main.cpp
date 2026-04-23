@@ -24,8 +24,8 @@
 int main()
 {
     // --- Step 1: 数据加载 ---
-    cv::Mat before = DataLoader::loadPhaseCSV("before.csv", 1); // 跳1行表头
-    cv::Mat after = DataLoader::loadPhaseCSV("after.csv", 1);
+    cv::Mat before = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\B_before_v2.csv", 1); // 跳1行表头
+    cv::Mat after = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\B_after_v2.csv", 1);
 
     if (!DataLoader::validatePair(before, after)) {
         return -1;
