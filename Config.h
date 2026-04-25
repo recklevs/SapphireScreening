@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 // ── 光学物理常量 ──────────────────────────────
-// 修改这里来适配不同实验批次
+
 
 constexpr double lambda_nm = 632.8;   // 光源波长 (nm)，HeNe激光默认值
 constexpr double n = 1.0;     // 折射率 n，空气介质=1.0,非蓝宝石介质折射率

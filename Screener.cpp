@@ -24,20 +24,20 @@ SampleResult Screener::computeScore(const std::string& sample_id,
 
     // 效率分：mean_dh_nm 距目标值 TARGET_DH_NM 越近越高
    // 相对偏差超过目标值本身（rate_err >= 1）时归零
-    double rate_err = std::abs(feat.mean_dh_nm - target_dh_nm) / target_dh_nm;//相对偏差 = |实际 - 目标| / 目标
-    double s_mrr = std::max(0.0, 1.0 - rate_err);
-    // 均匀性分：标准差越小越好，超过 SIGMA_MAX_NM 上限时归零
+    double depth_err = std::abs(feat.mean_dh_nm - target_dh_nm) / target_dh_nm;//相对偏差 = |实际 - 目标| / 目标
+    double s_depth = std::max(0.0, 1.0 - depth_err);
+    // 均匀性分：标准差越小越好，超过 sigma_MAX_NM 上限时归零
     double s_uni = std::max(0.0,1.0 - feat.stddev_dh_nm / sigma_max_nm);
 
     // 综合评分：按既定权重合成为 [0,100]
-    double score = 100.0 * (w1 * s_mrr + w2 * s_uni);
+    double score = 100.0 * (w1 * s_depth + w2 * s_uni);
 
-    result.s_mrr = s_mrr;
+    result.s_depth = s_depth;
     result.s_uni = s_uni;
     result.score = score;
 
     std::cout << "[Screener] sample_id=" << result.sample_id
-        << "  s_mrr=" << result.s_mrr
+        << "  s_depth=" << result.s_depth
         << "  s_uni=" << result.s_uni
         << "  score=" << result.score << std::endl;
 
@@ -65,7 +65,7 @@ bool Screener::saveResultCSV(const SampleResult& r, const FeatureResult& feat,
     file << r.sample_id << ","
         << feat.mean_dh_nm << ","
         << feat.stddev_dh_nm << ","
-        << r.s_mrr << ","
+        << r.s_depth << ","
         << r.s_uni << ","
         << r.score << "\n";
 
@@ -81,6 +81,7 @@ ofstream，以 app 模式创建新文件，先写表头及数据。
 ofstream 以 app 模式打开已有文件，直接追加数据。
 std::ios::app使每次写入都会自动定位到文件的末尾，保证数据累积。
 */
+
 bool Screener::saveHeatmap(const cv::Mat& delta_H,
     const std::string& image_path)
 {

@@ -25,8 +25,8 @@
 int main()
 {
     // --- Step 1: 数据加载 ---
-    cv::Mat before = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\C_before_v2.csv", 1); // 跳1行表头
-    cv::Mat after = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\C_after_v2.csv", 1);
+    cv::Mat before = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\B_before_v2.csv", 1); // 跳1行表头
+    cv::Mat after = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\B_after_v2.csv", 1);
 
     if (!DataLoader::validatePair(before, after)) {
         return -1;
@@ -46,7 +46,7 @@ int main()
         return -1;
 
     // --- Step 5: 系统评分 (Screener) ---
-    SampleResult result = Screener::computeScore("A1", feat);
+    SampleResult result = Screener::computeScore("A2", feat);
     Screener::saveResultCSV(result, feat, "C:\\Users\\a1886\\Desktop\\testcsv\\result.csv");
     Screener::saveHeatmap(delta_H, "C:\\Users\\a1886\\Desktop\\testcsv\\A1_heatmap.png");
 

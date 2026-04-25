@@ -14,7 +14,7 @@ FeatureResult FeatureExtractor::compute(const cv::Mat& delta_H,
     }
 
     // 根据 shift 计算有效 ROI，裁掉 warpAffine 补零的边缘
-    int left = (int)std::ceil(std::max(0.0, shift.x));
+    int left = (int)std::ceil(std::max(0.0, shift.x));//ceil向上取整
     int right = (int)std::ceil(std::max(0.0, -shift.x));
     int top = (int)std::ceil(std::max(0.0, shift.y));
     int bottom = (int)std::ceil(std::max(0.0, -shift.y));

@@ -6,7 +6,7 @@
 
 struct SampleResult {
     std::string sample_id;
-    double s_mrr;       // 效率分 [0,1]
+    double s_depth;       // 平均去除深度相对目标值的匹配分 [0,1]
     double s_uni;       // 均匀性分 [0,1]
     double score;       // 加权总分 [0,100]
 };
