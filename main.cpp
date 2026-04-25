@@ -2,9 +2,10 @@
 
 #include "Config.h"
 #include "DataLoader.h"
-#include "PhaseDiff.h"
-#include "Screener.h"
 #include "Registrator.h"
+#include "PhaseDiff.h"
+#include "FeatureExtractor.h"
+#include "Screener.h"
 
 /*SapphireScreening/项目架构
 ├── SapphireScreening.sln
@@ -24,8 +25,8 @@
 int main()
 {
     // --- Step 1: 数据加载 ---
-    cv::Mat before = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\B_before_v2.csv", 1); // 跳1行表头
-    cv::Mat after = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\B_after_v2.csv", 1);
+    cv::Mat before = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\C_before_v2.csv", 1); // 跳1行表头
+    cv::Mat after = DataLoader::loadPhaseCSV("C:\\Users\\a1886\\Desktop\\testcsv\\C_after_v2.csv", 1);
 
     if (!DataLoader::validatePair(before, after)) {
         return -1;
@@ -38,27 +39,33 @@ int main()
     // --- Step 3: 相位差分 (PhaseDiff) ---
     cv::Mat delta_H = PhaseDiff::compute(before, after_aligned, lambda_nm, n);
 
+    // --- Step 4: 特征提取 (FeatureExtractor) ---
+    FeatureResult feat = FeatureExtractor::compute(delta_H, shift);
 
+    if (!feat.valid)
+        return -1;
 
+    // --- Step 5: 系统评分 (Screener) ---
+    SampleResult result = Screener::computeScore("A1", feat);
+    Screener::saveResultCSV(result, feat, "C:\\Users\\a1886\\Desktop\\testcsv\\result.csv");
+    Screener::saveHeatmap(delta_H, "C:\\Users\\a1886\\Desktop\\testcsv\\A1_heatmap.png");
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    return 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

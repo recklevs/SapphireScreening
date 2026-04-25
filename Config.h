@@ -8,11 +8,8 @@ constexpr double n = 1.0;     // 折射率 n，空气介质=1.0,非蓝宝石介�
 // 若浸液测量改为对应液体折射率
 
 // ── 筛选评分参数 ──────────────────────────────
-constexpr double TARGET_DH_NM = 50.0;  // 目标蚀刻深度 (nm)
-constexpr double SIGMA_MAX_NM = 20.0;  // σ 归一化上限 (nm)
-constexpr double W1_RATE = 0.4;   // 速率权重
-constexpr double W2_UNIFORM = 0.6;   // 均匀性权重
+constexpr double target_dh_nm = 50.0;  // 目标蚀刻深度 (nm)
+constexpr double sigma_max_nm = 20.0;  // 允许的最大标准差阈值 (nm)
+constexpr double w1 = 0.4;   // 速率权重
+constexpr double w2 = 0.6;   // 均匀性权重
 
-// ── MRR 合理区间（最小可接受指标）────────────
-constexpr double MRR_MIN_NM = 5.0;   // ΔH 均值下限，低于此视为无效样本
-constexpr double MRR_MAX_NM = 200.0; // ΔH 均值上限，超出视为异常

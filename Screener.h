@@ -1,2 +1,24 @@
 ﻿#pragma once
+#include <opencv2/opencv.hpp>
+#include <string>
+#include "FeatureExtractor.h"
+#include "Config.h"
 
+struct SampleResult {
+    std::string sample_id;
+    double s_mrr;       // 效率分 [0,1]
+    double s_uni;       // 均匀性分 [0,1]
+    double score;       // 加权总分 [0,100]
+};
+
+class Screener {
+public:
+    static SampleResult computeScore(const std::string& sample_id,
+        const FeatureResult& feat);
+
+    static bool saveResultCSV(const SampleResult& r, const FeatureResult& feat,
+        const std::string& csv_path);
+
+    static bool saveHeatmap(const cv::Mat& delta_H,
+        const std::string& image_path);
+};

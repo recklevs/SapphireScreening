@@ -127,6 +127,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DataLoader.cpp" />
+    <ClCompile Include="FeatureExtractor.cpp" />
     <ClCompile Include="PhaseDiff.cpp" />
     <ClCompile Include="Registrator.cpp" />
     <ClCompile Include="Screener.cpp" />
@@ -135,6 +136,7 @@
   <ItemGroup>
     <ClInclude Include="Config.h" />
     <ClInclude Include="DataLoader.h" />
+    <ClInclude Include="FeatureExtractor.h" />
     <ClInclude Include="PhaseDiff.h" />
     <ClInclude Include="Registrator.h" />
     <ClInclude Include="Screener.h" />
