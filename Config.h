@@ -12,4 +12,7 @@ constexpr double target_dh_nm = 50.0;  // 目标蚀刻深度 (nm)
 constexpr double sigma_max_nm = 20.0;  // 允许的最大标准差阈值 (nm)
 constexpr double w1 = 0.4;   // 速率权重
 constexpr double w2 = 0.6;   // 均匀性权重
+constexpr double heatmap_min_nm = 0;  // 热力图统一下限 (nm)
+constexpr double heatmap_max_nm = 50.0;   // 热力图统一上限 (nm)
+
 

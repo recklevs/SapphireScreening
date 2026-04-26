@@ -16,7 +16,7 @@
 │   ├── Registrator.h/.cpp ← Step 2：图像配准
 │   ├── PhaseDiff.h/.cpp   ← Step 3：相位差分
 │   ├── FeatureExtractor.h/.cpp ← Step 4：特征提取
-│   └── Screener.h/.cpp    ← Step 5：筛选决策（
+│   └── Screener.h/.cpp    ← Step 5：筛选决策
 └── data/
     ├── sample_before.csv
     └── sample_after.csv*/

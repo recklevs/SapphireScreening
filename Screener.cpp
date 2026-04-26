@@ -90,25 +90,32 @@ bool Screener::saveHeatmap(const cv::Mat& delta_H,
         return false;
     }
 
-    double min_val = 0.0;
-    double max_val = 0.0;
-    cv::minMaxLoc(delta_H, &min_val, &max_val);
+    /*
+   固定色标范围的核心思想：
+   不再按每张图自己的 min/max 拉伸，
+   而是统一按 [heatmap_min_nm, heatmap_max_nm] 做映射。
+   这样不同样件之间的颜色才具有可比性。
+   */
 
-    // 全图数值完全相同时无法有效归一化
-    if (max_val - min_val < 1e-12) {
-        std::cerr << "[Screener] delta_H 范围过小，无法生成热力图" << std::endl;
-        return false;
-    }
+    cv::Mat clipped = delta_H.clone();
 
-    cv::Mat normalized;
+    // 大于上限的值截断:大于 heatmap_max_nm 的元素被赋值为 heatmap_max_nm
+    cv::threshold(clipped, clipped, heatmap_max_nm, heatmap_max_nm, cv::THRESH_TRUNC);
+
+    // 小于下限的值截断到 heatmap_min_nm
+    cv::Mat below_mask = (clipped < heatmap_min_nm);// clipped 中小于 heatmap_min_nm 的像素位置，掩码值为 255（真）；其余位置为 0（假）。
+    /*OpenCV 重载了运算符 <，使其能够接受一个 cv::Mat 和一个标量（heatmap_min_nm）。运算会遍历矩阵的每一个元素，将每个元素与标量进行比较，生成一个与源矩阵尺寸完全相同的 cv::Mat 作为结果。*/
+    clipped.setTo(heatmap_min_nm, below_mask);//将 clipped 中由 below_mask 指定为 true 的像素位置，设置为 heatmap_min_nm。
+
+    // 将clipped 的像素值从区间 [heatmap_min_nm, heatmap_max_nm]线性映射到 图像灰度范围[0,255]
+    cv::Mat normalized = (clipped - heatmap_min_nm) *
+        (255.0 / (heatmap_max_nm - heatmap_min_nm));
+
     cv::Mat delta_8u;
     cv::Mat heatmap;
-
-    // 线性映射到 [0,255]
-    cv::normalize(delta_H, normalized, 0, 255, cv::NORM_MINMAX);
     normalized.convertTo(delta_8u, CV_8U);
 
-    // 使用 JET 生成伪彩色图
+    // 使用 JET 伪彩色图
     cv::applyColorMap(delta_8u, heatmap, cv::COLORMAP_JET);
 
     if (!cv::imwrite(image_path, heatmap)) {
@@ -116,6 +123,9 @@ bool Screener::saveHeatmap(const cv::Mat& delta_H,
         return false;
     }
 
-    std::cout << "[Screener] 热力图已保存: " << image_path << std::endl;
+    std::cout << "[Screener] 热力图已保存: " << image_path
+        << "  (fixed range: " << heatmap_min_nm
+        << " ~ " << heatmap_max_nm << " nm)" << std::endl;
+
     return true;
 }
