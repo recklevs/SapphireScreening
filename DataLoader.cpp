@@ -37,15 +37,21 @@ cv::Mat DataLoader::loadPhaseCSV(const std::string& filepath, int skip_rows)
 
         while (std::getline(ss, cell, ','))//在ss中循环输出参数cell,以逗号作为分隔符
         {
+            if (cell.empty()) {
+                std::cerr << "[DataLoader] 第 " << current_row
+                    << " 行存在空单元格，文件可能损坏，终止加载" << std::endl;
+                return cv::Mat();
+            }//空单元格检查
             try {
                 row_data.push_back(std::stof(cell));//将string to float后的数据添加到当前行的 vector<float> 中
             }
-            catch (...) {
-                // catch到任何异常
-                row_data.clear();
-                break;
-            }
+            catch (const std::exception&) {
+                std::cerr << "[DataLoader] 第 " << current_row
+                    << " 行含非数字内容: \"" << cell
+                    << "\"，文件可能损坏，终止加载" << std::endl;
+                return cv::Mat();
         }
+            /*std::stof 会主动抛 std::invalid_argument 或 std::out_of_range异常，两者都是 std::exception 的子类*/
         if (!row_data.empty())
             rows.push_back(row_data);//将当前解析好的单行浮点数数组（row_data）添加到二维数组 rows 中
     }
