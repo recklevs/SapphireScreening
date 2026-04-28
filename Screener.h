@@ -21,4 +21,7 @@ public:
 
     static bool saveHeatmap(const cv::Mat& delta_H,
         const std::string& image_path);
+
+    static void sortCSVByScore(const std::string& input_csv,
+        const std::string& output_csv);
 };

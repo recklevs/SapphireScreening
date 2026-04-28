@@ -50,6 +50,7 @@ cv::Mat DataLoader::loadPhaseCSV(const std::string& filepath, int skip_rows)
                     << " 行含非数字内容: \"" << cell
                     << "\"，文件可能损坏，终止加载" << std::endl;
                 return cv::Mat();
+            }
         }
             /*std::stof 会主动抛 std::invalid_argument 或 std::out_of_range异常，两者都是 std::exception 的子类*/
         if (!row_data.empty())

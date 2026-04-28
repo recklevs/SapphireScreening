@@ -1,5 +1,5 @@
 ﻿#include "Screener.h"
-
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 
@@ -8,6 +8,7 @@ Step 5 的职责：
 1. 把 Step 4 提取出的特征（mean_dh_nm, stddev_dh_nm）转成评分
 2. 把评分结果和关键特征写入 result.csv
 3. 把 delta_H 输出为伪彩色热力图，方便观察材料去除分布
+4. 把result.csv的score数据按高到低排列并注明ID和配比，写入sort.csv
 */
 
 
@@ -128,4 +129,79 @@ bool Screener::saveHeatmap(const cv::Mat& delta_H,
         << " ~ " << heatmap_max_nm << " nm)" << std::endl;
 
     return true;
+}
+/*
+打开输入文件
+跳过表头
+定义局部 struct Row
+逐行解析并装入 std::vector<Row>
+std::sort
+打开输出文件
+写表头
+写排序结果
+输出完成日志
+*/
+
+ void Screener::sortCSVByScore(const std::string& input_csv,
+    const std::string& output_csv)
+{
+    // 读取 result.csv
+    std::ifstream file(input_csv);
+    if (!file.is_open()) {
+        std::cerr << "[Screener] 无法读取: " << input_csv << std::endl;
+        return;
+    }
+    std::string header,line;
+    std::getline(file, header);//getline从第0个字符读到\n，塞入表头header
+    if (!std::getline(file, header))
+    {
+        std::cerr << "[Screener]csv未读到表头，文件为空或格式错误：" << input_csv << std::endl;
+        file.close();
+        return;
+    }
+    struct Row {
+        std::string sample_id;
+        double score;
+        std::string formula_note;
+    };
+    std::vector<Row> records;//创建容器来存放结构体记录
+    while (std::getline(file, line))
+    {
+        if (line.empty()) continue;
+        std::istringstream ss(line);
+        std::string ceil;
+        std::vector<std::string>  columns;    //暂存一行数据
+        while(std::getline(ss,ceil,','))//使用逗号拆分当前行
+        { 
+            columns.push_back(ceil);
+        }
+        if (columns.size() < 6) continue;//校验result.csv 至少应有 6 列:sample_id,mean,std,s_depth,s_uni,score
+        Row r;
+        r.sample_id = columns[0];
+        try { r.score = std::stod(columns[5]); }//解析字符串到数字较高危,需要异常处理
+        catch (...) { continue; }
+        records.push_back(r);
+    }
+    file.close();
+    // 降序排列：分数高的排在前面
+    std::sort(records.begin(), records.end(), [](const Row& a, const Row& b) 
+    {return a.score > b.score;});
+    std::cout << "[Screener] 排序完成，共处理 " << records.size() << " 条有效样件记录。" << std::endl;
+        
+    std::ofstream fout(output_csv);//覆盖重写:每次运行都会清空旧的 sort.csv重新写一份最新排序结果
+        if (!fout.is_open()) {
+            std::cerr << "[Screener] 无法写入: " << output_csv << std::endl;
+            return;
+        }
+        fout << "Score,Sample_ID,Formula_Composition_Note\n";//写入表头
+        for (const auto& r : records)
+        {
+            fout << r.score << ","
+                << r.sample_id<< ","
+                << r.formula_note << "\n"; 
+        }
+        fout.close();
+        std::cout << "[Screener] 筛选排行已更新！ " << std::endl;
+        std::cout << " - 输入源: " << input_csv << std::endl;
+        std::cout << " - 输出目标: " << output_csv << std::endl;
 }

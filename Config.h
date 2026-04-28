@@ -1,5 +1,6 @@
 ﻿#pragma once
-
+#include <map>
+#include <string>
 // ── 光学物理常量 ──────────────────────────────
 constexpr double lambda_nm = 632.8;   // 光源波长 (nm)，HeNe激光默认值
 constexpr double n = 1.0;     // 折射率 n，空气介质=1.0,非蓝宝石介质折射率
@@ -19,3 +20,13 @@ const std::string after_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\B_after_v2.cs
 const std::string result_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\result.csv";
 const std::string sample_id = "A1";
 const std::string heatmap_path = "C:\\Users\\a1886\\Desktop\\testcsv\\A1_heatmap.png";
+const std::string sort_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\sort.csv";
+
+// ──定义配方映射表 ──────────────────────────────
+ const std::map<std::string, std::string> composition_map = {
+    { "A1", "SiO2S:% | pH Adjuster:% | Additive:% | Water:%" },
+    { "A2", "SiO2S:% | pH Adjuster:% | Additive:% | Water:%" },
+    { "A3", "SiO2S:% | pH Adjuster:% | Additive:% | Water:%" },
+    { "A4", "SiO2S:% | pH Adjuster:% | Additive:% | Water:%" },
+    { "A5", "SiO2S:% | pH Adjuster:% | Additive:% | Water:%" }
+};

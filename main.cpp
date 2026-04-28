@@ -46,10 +46,10 @@ int main()
         return -1;
 
     // --- Step 5: 系统评分 (Screener) ---
-    SampleResult result = Screener::computeScore("A2", feat);
+    SampleResult result = Screener::computeScore(sample_id, feat);
     Screener::saveResultCSV(result, feat, result_csv);
     Screener::saveHeatmap(delta_H, heatmap_path);
-
+    Screener::sortCSVByScore(result_csv, sort_csv);
     return 0;
 }
 
