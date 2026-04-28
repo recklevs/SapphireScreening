@@ -152,8 +152,7 @@ std::sort
         return;
     }
     std::string header,line;
-    std::getline(file, header);//getline从第0个字符读到\n，塞入表头header
-    if (!std::getline(file, header))
+    if (!std::getline(file, header))//getline从第0个字符读到\n，塞入表头header
     {
         std::cerr << "[Screener]csv未读到表头，文件为空或格式错误：" << input_csv << std::endl;
         file.close();
@@ -180,6 +179,14 @@ std::sort
         r.sample_id = columns[0];
         try { r.score = std::stod(columns[5]); }//解析字符串到数字较高危,需要异常处理
         catch (...) { continue; }
+
+        // 查 composition_map，执行查表动作，将配方补全，找不到标记 unknown
+        auto it = composition_map.find(r.sample_id);
+        if (it != composition_map.end())
+            r.formula_note = it->second;// 查到了，写入具体的配方描述
+        else
+            r.formula_note = "unknown";
+
         records.push_back(r);
     }
     file.close();
