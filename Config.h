@@ -15,10 +15,10 @@ constexpr double heatmap_min_nm = 0;  // 热力图统一下限 (nm)
 constexpr double heatmap_max_nm = 50.0;   // 热力图统一上限 (nm)
 
 // ── 路径参数化 ──────────────────────────────
-const std::string before_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\B_before_v2.csv";
-const std::string after_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\B_after_v2.csv";
+const std::string before_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\before.csv";
+const std::string after_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\after.csv";
 const std::string result_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\result.csv";
-const std::string sample_id = "A1";
+const std::string sample_id = "Sample_01";
 const std::string heatmap_path = "C:\\Users\\a1886\\Desktop\\testcsv\\A1_heatmap.png";
 const std::string sort_csv = "C:\\Users\\a1886\\Desktop\\testcsv\\sort.csv";
 

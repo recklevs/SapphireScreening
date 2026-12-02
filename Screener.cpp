@@ -24,7 +24,7 @@ SampleResult Screener::computeScore(const std::string& sample_id,
     }
 
     // 效率分：mean_dh_nm 距目标值 TARGET_DH_NM 越近越高
-   // 相对偏差超过目标值本身（rate_err >= 1）时归零
+   // 相对偏差超过目标值本身（depth_err >= 1）时归零
     double depth_err = std::abs(feat.mean_dh_nm - target_dh_nm) / target_dh_nm;//相对偏差 = |实际 - 目标| / 目标
     double s_depth = std::max(0.0, 1.0 - depth_err);
     // 均匀性分：标准差越小越好，超过 sigma_MAX_NM 上限时归零
